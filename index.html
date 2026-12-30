@@ -7466,8 +7466,9 @@ class GameApplication {
       this.pois = layout.pois; this.caves = layout.caves;
 
       this._setLoading(36, 'Sinh địa hình đồi cỏ, nước shader & bầu trời...');
-      this.water = new WaterSystem(this.pipeline.scene, this.terrain, this.settings, this.assets.textures.waterNormal);
+      this.water = new WaterSystem(this.pipeline.scene, this.terrain, this.settings, this.factory.textures.waterNormal);
       this.sky = new SkyAtmosphereSystem(this.pipeline.scene, this.factory, this.pipeline.fog);
+      this.sky.pipeline = this.pipeline;
       this.sky.applyShadowQuality(this.pipeline.activePreset);
       this.chunks = new ChunkManager(this.pipeline.scene, this.factory, this.terrain, this.biomeSystem, this.spatialRes, this.settings, this.resMgr);
 
